@@ -165,3 +165,32 @@ Console.WriteLine($"x = {x}, b = {b}"); // x = 11, b = 110 (умножалось
 int n = 1;
 Console.WriteLine($"Первый вывод: {n++}");
 Console.WriteLine($"Второй вывод: {n}"); // n = 2, хотя в предыдущей строке печаталась 1
+
+// Задание 3. Калькулятор скидки с несколькими условиями
+
+Console.WriteLine();
+Console.WriteLine("Задание 3: калькулятор скидки");
+
+Console.Write("Введите сумму покупки: ");
+double purchaseAmount = double.Parse(Console.ReadLine());
+
+Console.Write("Есть карта постоянного клиента? (1 - да, 0 - нет): ");
+int cardInput = int.Parse(Console.ReadLine());
+bool hasLoyaltyCard = (cardInput == 1);
+
+Console.Write("Введите количество товаров в чеке: ");
+int itemCount = int.Parse(Console.ReadLine());
+
+// Промежуточные условия
+bool bigPurchase = purchaseAmount >= 3000;      // сумма покупки >= 3000
+bool manyItems = itemCount >= 3;                // товаров в чеке >= 3
+
+// Итог: (большая покупка И много товаров) ИЛИ есть карта
+bool eligibleForDiscount = (bigPurchase && manyItems) || hasLoyaltyCard;
+
+Console.WriteLine();
+Console.WriteLine("Результат");
+Console.WriteLine($"Сумма >= 3000: {bigPurchase}");
+Console.WriteLine($"Товаров >= 3: {manyItems}");
+Console.WriteLine($"Есть карта постоянного клиента: {hasLoyaltyCard}");
+Console.WriteLine($"Скидка положена: {eligibleForDiscount}");
